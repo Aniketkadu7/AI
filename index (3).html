@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Restaurant Chatbot</title>
+        <style>
+            body {
+                font-family: Arial, Helvetica, sans-serif;
+                background-color: azure;
+            }
+            .chatbot{
+                width: 500px;
+                height: 420px;
+                margin: 50px auto;
+                padding: 15px;
+                border: 1px solid black;
+                border-radius: 25px;
+                background-color: white;
+            }
+
+            #messages{
+                height: 300px;
+                border: 1px solid #ccc;
+                padding: 5px;
+                overflow-y: auto;
+            }
+
+            #bot{
+                color: green;
+                padding: 3px;
+            }
+
+            #you{
+                color: blue;
+                padding: 3px;
+            }
+
+            #userInput{
+                width: 400px;
+                margin-top: 5px;
+                padding: 5px;
+            }
+
+            button{
+                width: 80px;
+                padding: 5px;
+                background-color: azure;
+                border: 1px solid black;
+                border-radius: 2px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="chatbot">
+            <h2>Restaurant Chatbot</h2>
+            <div id="messages">
+                <div id="bot">Bot: Hello! I can help you navigate through our restaurant</div>
+            </div>
+            <input type="text" id="userInput" placeholder="Type your message...">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+
+        <script>
+            function getBotReply(message) {
+                if (message.includes("hello") || message.includes("hi")) {
+                    return "Hello! How can I help you today?";
+                }
+                else if (message.includes("menu") || message.includes("food")) {
+                    return "We serve pizza, pasta, burgers, sandwiches and cold drinks.";
+                }
+                else if (message.includes("timings") || message.includes("open")) {
+                    return "We are open from 10 AM to 11 PM every day.";
+                }
+                else if (message.includes("book") || message.includes("reservation")) {
+                    return "You can book a table by calling us or visiting the restaurant.";
+                }
+                else if (message.includes("location") || message.includes("address")) {
+                    return "We are located near MG Road, Pune.";
+                }
+                else if (message.includes("contact") || message.includes("phone")) {
+                    return "You can contact us at 9876543210.";
+                }
+                else if (message.includes("bye") || message.includes("thank")) {
+                    return "Thank you! Have a nice day.";
+                }
+                else {
+                    return "Sorry, I did not understand. You can ask about menu, timings, booking, location or contact.";
+                }
+            }
+
+            function sendMessage(){
+                let input = document.getElementById("userInput");
+                let message = input.value.toLowerCase();
+                let messages = document.getElementById("messages");
+
+                if (message === "") return;
+
+                messages.innerHTML += "<div id='you'>You: " + input.value + "</div>";
+                let reply = getBotReply(message);
+                messages.innerHTML += "<div id='bot'>Bot: " + reply + "</div>";
+
+                input.value = "";
+                input.focus();
+                messages.scrollTop = messages.scrollHeight;
+            }
+        </script>
+    </body>
+</html>
